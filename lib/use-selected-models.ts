@@ -20,7 +20,7 @@ let cachedModels: ModelConfig[] | null = null;
 let serverSnapshot: ModelConfig[] | null = null;
 let memoryRaw: string | null | undefined;
 
-function parseSelection(raw: string | null): ModelConfig[] {
+export function parseSelection(raw: string | null): ModelConfig[] {
   // No stored selection (first visit) or unreadable → the verified defaults.
   if (raw === null) {
     return defaultSelectedModels();
@@ -35,10 +35,18 @@ function parseSelection(raw: string | null): ModelConfig[] {
     // Return exactly what was stored (resolved against the catalog), even if
     // it is 0 or 1 model. The "at least 2 to run" rule is a runtime gate, not
     // a storage rewrite — rewriting here would revert live de-selections.
-    return ids
-      .filter((id): id is string => typeof id === 'string')
+    const storedIds = ids.filter((id): id is string => typeof id === 'string');
+    const resolved = storedIds
       .map((id) => getModelById(id))
       .filter((model): model is ModelConfig => model !== undefined);
+
+    // A selection saved before models were retired can shrink below the
+    // 2-model minimum through no action of the user. Start them on the
+    // current defaults instead of a silently broken picker.
+    if (resolved.length < storedIds.length && resolved.length < 2) {
+      return defaultSelectedModels();
+    }
+    return resolved;
   } catch {
     return defaultSelectedModels();
   }

@@ -25,24 +25,28 @@ User → public setup (/) → sign in if needed → authenticated run (/run)
                                                                             after() settlement
 ```
 
-## Gateway catalog (verified 2026-06-18)
+## Gateway catalog (verified 2026-11-30, live ZDR probe)
+
+Default lineup: GPT-6 Luna, Claude Haiku 5.5, Gemini 4 Hydrogen, DeepSeek V4.1 Flash.
+The leaderboard shows only models in this catalog; votes for retired models stay in the database.
 
 | Model | Slug | Status |
 |-------|------|--------|
-| GPT-5.5 | `openai/gpt-5.5` | ✓ |
-| GPT-5.4 Mini | `openai/gpt-5.4-mini` | ✓ latest mini-tier OpenAI arm |
-| GPT-5.4 Nano | `openai/gpt-5.4-nano` | ✓ latest nano-tier OpenAI arm |
-| Claude Opus 4.8 | `anthropic/claude-opus-4.8` | ✓ |
-| Claude Sonnet 4.6 | `anthropic/claude-sonnet-4.6` | ✓ latest Sonnet arm |
-| Gemini 3.5 Flash | `google/gemini-3.5-flash` | ✓ |
+| GPT-6 Luna | `openai/gpt-6-luna` | ✓ default, cheap OpenAI arm |
+| GPT-6.2 Sol | `openai/gpt-6.2-sol` | ✓ frontier, high-cost flag |
+| Claude Haiku 5.5 | `anthropic/claude-haiku-5.5` | ✓ default, cheap Anthropic arm |
+| Claude Sonnet 5.5 | `anthropic/claude-sonnet-5.5` | ✓ frontier, high-cost flag |
+| Gemini 4 Hydrogen | `google/gemini-4-hydrogen` | ✓ default Google arm |
 | Gemma 4 31B | `google/gemma-4-31b-it` | ✓ substitute arm; not analyzed as MedGemma |
-| GLM 5.2 | `zai/glm-5.2` | ✓ latest Z.ai arm |
-| Qwen 3.7 Plus | `alibaba/qwen3.7-plus` | ✓ latest cheap Alibaba arm; ZDR route ordered to TogetherAI |
-| DeepSeek V4 Flash | `deepseek/deepseek-v4-flash` | ✓ cheap DeepSeek arm |
-| DeepSeek V4 Pro | `deepseek/deepseek-v4-pro` | ✓ latest DeepSeek arm |
-| Kimi K2.6 | `moonshotai/kimi-k2.6` | ✓ latest Moonshot arm |
-| MiniMax M3 | `minimax/minimax-m3` | ✓ latest MiniMax arm |
-| MiMo M2.5 | `xiaomi/mimo-v2.5` | ✓ latest Xiaomi arm |
+| Grok 4.7 | `spacexai/grok-4.7` | ✓ xAI arm (namespace moved from `xai/`) |
+| Mistral Large 4 | `mistral/mistral-large-4` | ✓ slow (~50 s) |
+| GLM 5.3 Flash | `zai/glm-5.3-flash` | ✓ |
+| Qwen 3.8 Flash | `alibaba/qwen3.8-flash` | ✓ no routing override needed (3 probes) |
+| DeepSeek V4.1 Flash | `deepseek/deepseek-v4.1-flash` | ✓ default |
+| MiniMax M3.1 Flash | `minimax/minimax-m3.1-flash` | ✓ |
+| Muse Ember | `meta/muse-ember` | ✓ |
+
+Not offered: `xiaomi/mimo-v2.6-flash` has no ZDR provider.
 
 ## Progress
 
