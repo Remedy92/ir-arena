@@ -20,22 +20,19 @@ const MAX_OUTPUT_TOKENS = STUDY_GENERATION_SETTINGS.maxOutputTokens;
 // 4000). After any cap change, regenerate so these stay >= the live ceiling:
 //   pnpm exec tsx --env-file=.env.local scripts/dump-pricing.mjs
 const STATIC_FALLBACK_MICRO_USD: Record<string, number> = {
-  'openai/gpt-5.5': 140_000,
-  'openai/gpt-5.4-mini': 21_000,
-  'openai/gpt-5.4-nano': 5_800,
-  'anthropic/claude-opus-4.8': 120_001,
-  'anthropic/claude-sonnet-4.6': 72_001,
-  'google/gemini-3.5-flash': 42_000,
+  'openai/gpt-6-luna': 2_400,
+  'openai/gpt-6.2-sol': 48_000,
+  'anthropic/claude-haiku-5.5': 2_400,
+  'anthropic/claude-sonnet-5.5': 48_000,
+  'google/gemini-3.8-flash': 18_001,
   'google/gemma-4-31b-it': 2_160,
-  'xai/grok-4.3': 15_000,
-  'zai/glm-5.2': 24_000,
-  'alibaba/qwen3.7-plus': 8_000,
-  'deepseek/deepseek-v4-flash': 1_680,
-  'deepseek/deepseek-v4-pro': 5_220,
-  'moonshotai/kimi-k2.6': 19_800,
-  'minimax/minimax-m3': 6_000,
-  'xiaomi/mimo-v2.5': 1_680,
-  'meta/llama-4-maverick': 4_841,
+  'spacexai/grok-4.7': 32_000,
+  'mistral/mistral-large-4': 11_200,
+  'zai/glm-5.3-flash': 2_600,
+  'alibaba/qwen3.8-flash': 2_480,
+  'deepseek/deepseek-v4.1-flash': 6_000,
+  'minimax/minimax-m3.1-flash': 3_000,
+  'meta/muse-ember': 2_400,
 };
 
 // Generous default for any unknown slug (above any single frontier call).

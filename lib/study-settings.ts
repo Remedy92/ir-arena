@@ -37,10 +37,6 @@ type GatewayRoutingOverride = {
 };
 
 const GATEWAY_ROUTING_OVERRIDES: Record<string, GatewayRoutingOverride> = {
-  // Fireworks currently streams Qwen's reasoning until the cap and returns an
-  // empty object for this schema. TogetherAI is a ZDR-capable fallback and
-  // returns schema-valid triage JSON for the same Gateway slug.
-  'alibaba/qwen3.7-plus': { order: ['togetherai'] },
 };
 
 export function getGatewayRoutingOverride(

@@ -6,9 +6,9 @@ APP_URL="${IR_ARENA_APP_URL:-http://localhost:3000}"
 API_URL="${APP_URL%/}/api/triage"
 
 MODELS=(
-  "anthropic/claude-opus-4.8"
-  "openai/gpt-5.5"
-  "google/gemini-3.5-flash"
+  "anthropic/claude-sonnet-5.5"
+  "openai/gpt-6.2-sol"
+  "google/gemini-3.8-flash"
   "google/gemma-4-31b-it"
 )
 
@@ -72,9 +72,9 @@ import { readFileSync } from 'node:fs';
 import { triageSchema } from './lib/schema.ts';
 
 const models = [
-  'anthropic/claude-opus-4.8',
-  'openai/gpt-5.5',
-  'google/gemini-3.5-flash',
+  'anthropic/claude-sonnet-5.5',
+  'openai/gpt-6.2-sol',
+  'google/gemini-3.8-flash',
   'google/gemma-4-31b-it',
 ];
 
