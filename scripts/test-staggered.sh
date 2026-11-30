@@ -8,7 +8,7 @@ API_URL="${APP_URL%/}/api/triage"
 MODELS=(
   "anthropic/claude-sonnet-5.5"
   "openai/gpt-6.2-sol"
-  "google/gemini-3.8-flash"
+  "google/gemini-4-hydrogen"
   "google/gemma-4-31b-it"
 )
 
@@ -74,7 +74,7 @@ import { triageSchema } from './lib/schema.ts';
 const models = [
   'anthropic/claude-sonnet-5.5',
   'openai/gpt-6.2-sol',
-  'google/gemini-3.8-flash',
+  'google/gemini-4-hydrogen',
   'google/gemma-4-31b-it',
 ];
 

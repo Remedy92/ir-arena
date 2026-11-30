@@ -9,7 +9,7 @@ const slugs = [
   'openai/gpt-6.2-sol',
   'anthropic/claude-haiku-5.5',
   'anthropic/claude-sonnet-5.5',
-  'google/gemini-3.8-flash',
+  'google/gemini-4-hydrogen',
   'google/gemma-4-31b-it',
   'spacexai/grok-4.7',
   'mistral/mistral-large-4',

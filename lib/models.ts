@@ -62,9 +62,9 @@ export const MODEL_CATALOG: ModelConfig[] = [
     highCost: true,
   },
   {
-    id: 'gemini-3.8-flash',
-    label: 'Gemini 3.8 Flash',
-    slug: 'google/gemini-3.8-flash',
+    id: 'gemini-4-hydrogen',
+    label: 'Gemini 4 Hydrogen',
+    slug: 'google/gemini-4-hydrogen',
     provider: 'Google',
     dotColor: '#4285F4',
   },
@@ -140,7 +140,7 @@ export const MODEL_CATALOG: ModelConfig[] = [
 export const DEFAULT_MODEL_IDS: string[] = [
   'gpt-6-luna',
   'claude-haiku-5.5',
-  'gemini-3.8-flash',
+  'gemini-4-hydrogen',
   'deepseek-v4.1-flash',
 ];
 

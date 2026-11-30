@@ -24,7 +24,7 @@ const STATIC_FALLBACK_MICRO_USD: Record<string, number> = {
   'openai/gpt-6.2-sol': 48_000,
   'anthropic/claude-haiku-5.5': 2_400,
   'anthropic/claude-sonnet-5.5': 48_000,
-  'google/gemini-3.8-flash': 18_001,
+  'google/gemini-4-hydrogen': 36_001,
   'google/gemma-4-31b-it': 2_160,
   'spacexai/grok-4.7': 32_000,
   'mistral/mistral-large-4': 11_200,

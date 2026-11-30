@@ -33,7 +33,7 @@ import {
 // known empty-stream-under-load failure; Gemini Flash gets an extra cushion.
 function getModelStartDelayMs(model: ModelConfig, index: number): number {
   const baseDelay = index * 500;
-  if (model.id === 'gemini-3.8-flash') {
+  if (model.id === 'gemini-4-hydrogen') {
     return baseDelay + 1000;
   }
   return baseDelay;
