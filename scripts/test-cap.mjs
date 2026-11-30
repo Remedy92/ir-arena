@@ -114,12 +114,12 @@ console.log(`  budget now: spent=${fmt(+b1.spent_micro_usd)} reserved=${fmt(+b1.
 
 console.log('\n[2] Frontier model on an artificial 5¢ cap (single call exceeds cap)');
 await sql`UPDATE user_budget SET spent_micro_usd=0, reserved_micro_usd=0, cap_micro_usd=50000 WHERE user_id=${USER}`;
-const r2 = await reserve('anthropic/claude-opus-4.8');
-console.log(`  opus-4.8 ceiling=${fmt(r2.ceil)} -> reserve ok=${r2.ok}  ${r2.ok ? '' : '✓ 402 budget_exceeded (correct — one Opus call > 5¢)'}`);
+const r2 = await reserve('anthropic/claude-sonnet-5.5');
+console.log(`  sonnet-5.5 ceiling=${fmt(r2.ceil)} -> reserve ok=${r2.ok}  ${r2.ok ? '' : '✓ 402 budget_exceeded (correct — one Sonnet 5.5 call at 2x markup > 5¢)'}`);
 
 console.log('\n[3] Crossing the cap mid-budget: spent already 4.9¢, try another model');
 await sql`UPDATE user_budget SET spent_micro_usd=49000, reserved_micro_usd=0, cap_micro_usd=50000 WHERE user_id=${USER}`;
-const r3 = await reserve('google/gemini-3.5-flash');
+const r3 = await reserve('google/gemini-4-hydrogen');
 console.log(`  gemini-flash ceiling=${fmt(r3.ceil)}, remaining=1.00¢ -> reserve ok=${r3.ok}  ${r3.ok ? '' : '✓ 402 budget_exceeded (correct)'}`);
 
 console.log('\n[4] A model that DOES fit the remaining budget still passes');

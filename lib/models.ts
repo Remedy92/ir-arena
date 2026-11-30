@@ -16,9 +16,9 @@ export interface ModelConfig {
   /**
    * Premium "top tier" arm whose per-token price is high enough to draw down the
    * wallet several times faster than the rest of the catalog. Flagged in the
-   * picker so users choose it deliberately. Threshold: output ≳ $15/M tokens
-   * (GPT-5.5 $30, Opus 4.8 $25, Sonnet 4.6 $15; the next model, Gemini Flash, is
-   * $9). Static product designation, kept in sync with gateway pricing by hand —
+   * picker so users choose it deliberately. Threshold: output ≥ $10/M tokens
+   * (GPT-6.2 Sol and Claude Sonnet 5.5, both $10; the next model, Grok 4.7, is
+   * $6). Static product designation, kept in sync with gateway pricing by hand —
    * see `scripts/dump-pricing.mjs` for current per-token rates.
    */
   highCost?: boolean;
@@ -32,47 +32,39 @@ export interface ModelConfig {
  */
 export const MODEL_CATALOG: ModelConfig[] = [
   {
-    id: 'gpt-5.5',
-    label: 'GPT-5.5',
-    slug: 'openai/gpt-5.5',
+    id: 'gpt-6-luna',
+    label: 'GPT-6 Luna',
+    slug: 'openai/gpt-6-luna',
+    provider: 'OpenAI',
+    dotColor: '#10A37F',
+  },
+  {
+    id: 'gpt-6.2-sol',
+    label: 'GPT-6.2 Sol',
+    slug: 'openai/gpt-6.2-sol',
     provider: 'OpenAI',
     dotColor: '#10A37F',
     highCost: true,
   },
   {
-    id: 'gpt-5.4-mini',
-    label: 'GPT-5.4 Mini',
-    slug: 'openai/gpt-5.4-mini',
-    provider: 'OpenAI',
-    dotColor: '#10A37F',
+    id: 'claude-haiku-5.5',
+    label: 'Claude Haiku 5.5',
+    slug: 'anthropic/claude-haiku-5.5',
+    provider: 'Anthropic',
+    dotColor: '#D97757',
   },
   {
-    id: 'gpt-5.4-nano',
-    label: 'GPT-5.4 Nano',
-    slug: 'openai/gpt-5.4-nano',
-    provider: 'OpenAI',
-    dotColor: '#10A37F',
-  },
-  {
-    id: 'claude-opus-4.8',
-    label: 'Claude Opus 4.8',
-    slug: 'anthropic/claude-opus-4.8',
+    id: 'claude-sonnet-5.5',
+    label: 'Claude Sonnet 5.5',
+    slug: 'anthropic/claude-sonnet-5.5',
     provider: 'Anthropic',
     dotColor: '#D97757',
     highCost: true,
   },
   {
-    id: 'claude-sonnet-4.6',
-    label: 'Claude Sonnet 4.6',
-    slug: 'anthropic/claude-sonnet-4.6',
-    provider: 'Anthropic',
-    dotColor: '#D97757',
-    highCost: true,
-  },
-  {
-    id: 'gemini-3.5-flash',
-    label: 'Gemini 3.5 Flash',
-    slug: 'google/gemini-3.5-flash',
+    id: 'gemini-4-hydrogen',
+    label: 'Gemini 4 Hydrogen',
+    slug: 'google/gemini-4-hydrogen',
     provider: 'Google',
     dotColor: '#4285F4',
   },
@@ -87,65 +79,51 @@ export const MODEL_CATALOG: ModelConfig[] = [
       'MedGemma unavailable via gateway — this arm uses Gemma 4 31B and should not be analyzed as MedGemma',
   },
   {
-    id: 'grok-4.3',
-    label: 'Grok 4.3',
-    slug: 'xai/grok-4.3',
+    id: 'grok-4.7',
+    label: 'Grok 4.7',
+    slug: 'spacexai/grok-4.7',
     provider: 'xAI',
     dotColor: '#1DA1F2',
   },
   {
-    id: 'glm-5.2',
-    label: 'GLM 5.2',
-    slug: 'zai/glm-5.2',
+    id: 'mistral-large-4',
+    label: 'Mistral Large 4',
+    slug: 'mistral/mistral-large-4',
+    provider: 'Mistral',
+    dotColor: '#FA520F',
+  },
+  {
+    id: 'glm-5.3-flash',
+    label: 'GLM 5.3 Flash',
+    slug: 'zai/glm-5.3-flash',
     provider: 'Z.ai',
     dotColor: '#D946EF',
   },
   {
-    id: 'qwen3.7-plus',
-    label: 'Qwen 3.7 Plus',
-    slug: 'alibaba/qwen3.7-plus',
+    id: 'qwen3.8-flash',
+    label: 'Qwen 3.8 Flash',
+    slug: 'alibaba/qwen3.8-flash',
     provider: 'Alibaba',
     dotColor: '#FF6A00',
   },
   {
-    id: 'deepseek-v4-flash',
-    label: 'DeepSeek V4 Flash',
-    slug: 'deepseek/deepseek-v4-flash',
+    id: 'deepseek-v4.1-flash',
+    label: 'DeepSeek V4.1 Flash',
+    slug: 'deepseek/deepseek-v4.1-flash',
     provider: 'DeepSeek',
     dotColor: '#6B4FBB',
   },
   {
-    id: 'deepseek-v4-pro',
-    label: 'DeepSeek V4 Pro',
-    slug: 'deepseek/deepseek-v4-pro',
-    provider: 'DeepSeek',
-    dotColor: '#6B4FBB',
-  },
-  {
-    id: 'kimi-k2.6',
-    label: 'Kimi K2.6',
-    slug: 'moonshotai/kimi-k2.6',
-    provider: 'Moonshot AI',
-    dotColor: '#111827',
-  },
-  {
-    id: 'minimax-m3',
-    label: 'MiniMax M3',
-    slug: 'minimax/minimax-m3',
+    id: 'minimax-m3.1-flash',
+    label: 'MiniMax M3.1 Flash',
+    slug: 'minimax/minimax-m3.1-flash',
     provider: 'MiniMax',
     dotColor: '#0F766E',
   },
   {
-    id: 'mimo-v2.5',
-    label: 'MiMo M2.5',
-    slug: 'xiaomi/mimo-v2.5',
-    provider: 'Xiaomi',
-    dotColor: '#FF6900',
-  },
-  {
-    id: 'llama-4-maverick',
-    label: 'Llama 4 Maverick',
-    slug: 'meta/llama-4-maverick',
+    id: 'muse-ember',
+    label: 'Muse Ember',
+    slug: 'meta/muse-ember',
     provider: 'Meta',
     dotColor: '#0866FF',
   },
@@ -155,15 +133,15 @@ export const MODEL_CATALOG: ModelConfig[] = [
  * Default comparison: a cost-conscious, provider-diverse spread that a brand-new
  * user can run inside the starter wallet. All four are verified to stream
  * schema-valid triage on both the starter and tough tiers (see
- * `scripts/probe-cheap.mjs`). The premium frontier arms (GPT-5.5, Claude Opus/
- * Sonnet — flagged `highCost`) are intentionally NOT defaults: at the worst-case
+ * `scripts/probe-cheap.mjs`). The premium frontier arms (GPT-6.2 Sol, Claude
+ * Sonnet 5.5 — flagged `highCost`) are intentionally NOT defaults: at the worst-case
  * reservation they alone can exceed the wallet, so users opt into them.
  */
 export const DEFAULT_MODEL_IDS: string[] = [
-  'gpt-5.4-mini',
-  'gemini-3.5-flash',
-  'gemma-4-31b',
-  'deepseek-v4-pro',
+  'gpt-6-luna',
+  'claude-haiku-5.5',
+  'gemini-4-hydrogen',
+  'deepseek-v4.1-flash',
 ];
 
 export const MODEL_SLUGS = MODEL_CATALOG.map((model) => model.slug);
